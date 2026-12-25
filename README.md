@@ -1,1 +1,1 @@
-# toshiko-bintaro-scratch.
+# toshiko-bintaro-scratch.Add scratch card index.html
