@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kartu Gosok Spesial — Toshiko Transpark Bintaro</title>
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #7f1d1d;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #1e1b18 0%, #3f1212 55%, #111827 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 20px 20px;
+      position: relative;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #fee2e2;
+      line-height: 1.45;
+    }
+
+    .body-content {
+      padding: 22px 20px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .promo-highlights {
+      background: var(--gold-light);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .promo-highlights-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .promo-highlights ul {
+      list-style: none;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    .promo-highlights li::before {
+      content: "🎁 ";
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .error-msg {
+      color: var(--primary);
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .scratch-instruction {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .scratch-instruction h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .scratch-instruction p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      background: #fffbeb;
+    }
+
+    .prize-underlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px;
+      background: radial-gradient(circle at center, #ffffff 0%, #fef3c7 100%);
+    }
+
+    .prize-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.6px;
+    }
+
+    .prize-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .prize-min {
+      font-size: 13px;
+      font-weight: 600;
+      color: #78350f;
+      margin-bottom: 10px;
+    }
+
+    .prize-code-box {
+      background: #ffffff;
+      border: 2px dashed var(--primary);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      z-index: 2;
+    }
+
+    .progress-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .result-card {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .result-card .status-badge {
+      display: inline-block;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .result-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 4px;
+    }
+
+    .result-card p {
+      font-size: 13px;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
+    .code-copy-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .code-display {
+      background: #ffffff;
+      border: 2px dashed #15803d;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #0f172a;
+    }
+
+    .btn-copy {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .customer-meta {
+      font-size: 12px;
+      color: var(--muted);
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #dcfce7;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .sync-status {
+      font-size: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .terms {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .terms strong {
+      color: var(--text);
+    }
+
+    .terms ul {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand-badge">Toshiko Transpark Bintaro</div>
+      <h1>Gosok &amp; Menangkan Voucher Kursi Pijat!</h1>
+      <p>Khusus pengunjung showroom hari ini. Pasti dapat hadiah langsung!</p>
+    </div>
+
+    <div class="body-content">
+      <!-- STEP 1: FORM DATA PENGUNJUNG -->
+      <div id="stepForm" class="step active">
+        <div class="promo-highlights">
+          <div class="promo-highlights-title">Pilihan Hadiah Acak Hari Ini:</div>
+          <ul>
+            <li><strong>Gift Voucher Rp1.000.000</strong> (Min. beli Rp15 Juta)</li>
+            <li><strong>Gift Voucher Rp2.500.000</strong> (Min. beli Rp25 Juta)</li>
+            <li><strong>Additional Discount 10%</strong> (Min. beli Rp25 Juta)</li>
+          </ul>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="customerName">Nama Lengkap *</label>
+            <input type="text" id="customerName" placeholder="Contoh: Budi Santoso" required />
+            <div id="nameError" class="error-msg">Mohon isi nama lengkap Anda.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerWa">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="customerWa" placeholder="Contoh: 081234567890" required />
+            <div id="waError" class="error-msg">Mohon masukkan nomor WhatsApp yang valid (minimal 9 digit).</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Lanjut &amp; Gosok Kartu Sekarang</button>
+        </form>
+      </div>
+
+      <!-- STEP 2: AREA KARTU GOSOK -->
+      <div id="stepScratch" class="step">
+        <div class="scratch-instruction">
+          <h2>Halo, <span id="displayUserName">Pengunjung</span>!</h2>
+          <p>Usap area emas di bawah ini untuk membuka voucher Anda</p>
+        </div>
+
+        <div class="scratch-wrapper" id="scratchWrapper">
+          <div class="prize-underlay">
+            <div class="prize-tag">SELAMAT ANDA MENDAPATKAN</div>
+            <div class="prize-title" id="underlayTitle">-</div>
+            <div class="prize-min" id="underlayMin">-</div>
+            <div class="prize-code-box" id="underlayCode">-</div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <div class="progress-hint" id="progressHint">Gosok hingga lapisan terbuka minimal 45%</div>
+      </div>
+
+      <!-- STEP 3: HASIL VOUCHER & BUKTI KLAIM -->
+      <div id="stepResult" class="step">
+        <div class="result-card">
+          <div class="status-badge">VOUCHER AKTIF &amp; SIAP KLAIM</div>
+          <h3 id="resultPrizeTitle">-</h3>
+          <p id="resultPrizeMin">-</p>
+
+          <div class="code-copy-row">
+            <div class="code-display" id="resultPrizeCode">-</div>
+            <button type="button" class="btn-copy" id="copyBtn">Salin Kode</button>
+          </div>
+
+          <div class="customer-meta" id="customerSummary"></div>
+        </div>
+
+        <div class="sync-status" id="syncStatus">Menyimpan data klaim...</div>
+
+        <p style="font-size: 13px; text-align: center; color: #334155; font-weight: 600;">
+          Tunjukkan layar ini kepada Sales Consultant Toshiko Transpark Bintaro sebelum melakukan pembayaran.
+        </p>
+      </div>
+
+      <!-- SYARAT & KETENTUAN -->
+      <div class="terms">
+        <strong>Syarat &amp; Ketentuan:</strong>
+        <ul>
+          <li>Berlaku khusus pembelian unit <strong>Kursi Pijat Toshiko</strong> di <strong>Toshiko Transpark Bintaro</strong>.</li>
+          <li>1 (satu) pelanggan / perangkat / nomor WhatsApp hanya berhak mendapatkan <strong>1x kesempatan gosok</strong>.</li>
+          <li>Voucher tidak dapat diuangkan dan tidak dapat digabungkan dengan promo voucher lainnya.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE SHEETS WEB APP URL
+    // Tempelkan URL Web App dari Google Apps Script di dalam tanda kutip di bawah:
+    // =========================================================================
+    const GOOGLE_SHEET_WEBAPP_URL = "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
+
+    // Konfigurasi Daftar Hadiah & Bobot Peluang (Total = 100)
+    const PRIZES = [
+      {
+        id: "VOUCHER_1JT",
+        title: "Gift Voucher Rp1.000.000",
+        minPurchase: "Minimal pembelian Rp15.000.000",
+        code: "TSK-BTR1JT",
+        weight: 50 // Peluang 50%
+      },
+      {
+        id: "DISCOUNT_10P",
+        title: "Additional Discount 10%",
+        minPurchase: "Minimal pembelian Rp25.000.000",
+        code: "TSK-BTR10P",
+        weight: 30 // Peluang 30%
+      },
+      {
+        id: "VOUCHER_25JT",
+        title: "Gift Voucher Rp2.500.000",
+        minPurchase: "Minimal pembelian Rp25.000.000",
+        code: "TSK-BTR25JT",
+        weight: 20 // Peluang 20%
+      }
+    ];
+
+    const STORAGE_KEY = "toshiko_bintaro_scratch_claim_v1";
+
+    // Elemen DOM
+    const stepForm = document.getElementById("stepForm");
+    const stepScratch = document.getElementById("stepScratch");
+    const stepResult = document.getElementById("stepResult");
+    const leadForm = document.getElementById("leadForm");
+    const customerNameInput = document.getElementById("customerName");
+    const customerWaInput = document.getElementById("customerWa");
+    const nameError = document.getElementById("nameError");
+    const waError = document.getElementById("waError");
+
+    let currentClaim = null;
+    let isRevealed = false;
+
+    // Pilih hadiah berdasarkan bobot probabilitas
+    function pickWeightedPrize() {
+      const totalWeight = PRIZES.reduce((sum, item) => sum + item.weight, 0);
+      let random = Math.random() * totalWeight;
+      for (const prize of PRIZES) {
+        if (random < prize.weight) return prize;
+        random -= prize.weight;
+      }
+      return PRIZES[0];
+    }
+
+    // Format waktu lokal Indonesia
+    function getFormattedTimestamp() {
+      const now = new Date();
+      return now.toLocaleString("id-ID", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    // Cek apakah perangkat ini sudah pernah klaim sebelumnya
+    function checkExistingClaim() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          currentClaim = JSON.parse(saved);
+          showResultScreen(currentClaim, true);
+          return true;
+        }
+      } catch (e) {
+        console.warn("LocalStorage tidak tersedia:", e);
+      }
+      return false;
+    }
+
+    // Tampilkan layar tertentu
+    function switchStep(activeStep) {
+      [stepForm, stepScratch, stepResult].forEach(s => s.classList.remove("active"));
+      activeStep.classList.add("active");
+    }
+
+    // Submit form pelanggan
+    leadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = customerNameInput.value.trim();
+      const wa = customerWaInput.value.replace(/[^0-9+]/g, "").trim();
+
+      let valid = true;
+      if (name.length < 2) {
+        nameError.style.display = "block";
+        valid = false;
+      } else {
+        nameError.style.display = "none";
+      }
+
+      if (wa.length < 9) {
+        waError.style.display = "block";
+        valid = false;
+      } else {
+        waError.style.display = "none";
+      }
+
+      if (!valid) return;
+
+      const selectedPrize = pickWeightedPrize();
+      currentClaim = {
+        timestamp: getFormattedTimestamp(),
+        store: "Toshiko Transpark Bintaro",
+        name: name,
+        whatsapp: wa,
+        prizeTitle: selectedPrize.title,
+        minPurchase: selectedPrize.minPurchase,
+        voucherCode: selectedPrize.code
+      };
+
+      // Isi tampilan di balik kartu gosok
+      document.getElementById("displayUserName").textContent = name;
+      document.getElementById("underlayTitle").textContent = selectedPrize.title;
+      document.getElementById("underlayMin").textContent = selectedPrize.minPurchase;
+      document.getElementById("underlayCode").textContent = selectedPrize.code;
+
+      switchStep(stepScratch);
+      initScratchCard();
+    });
+
+    // Inisialisasi Canvas Kartu Gosok
+    function initScratchCard() {
+      const wrapper = document.getElementById("scratchWrapper");
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const rect = wrapper.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // Gambar lapisan foil emas
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#d97706");
+      grad.addColorStop(0.5, "#fbbf24");
+      grad.addColorStop(1, "#b45309");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Pola garis halus pada foil
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = 2;
+      for (let i = -canvas.height; i < canvas.width; i += 18) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + canvas.height, canvas.height);
+        ctx.stroke();
+      }
+
+      // Teks instruksi di atas foil
+      ctx.fillStyle = "#451a03";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GOSOK AREA INI", canvas.width / 2, canvas.height / 2 - 6);
+      ctx.font = "600 13px sans-serif";
+      ctx.fillText("Dapatkan Voucher s/d Rp2,5 Juta", canvas.width / 2, canvas.height / 2 + 18);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - bounds.left,
+          y: clientY - bounds.top
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || isRevealed) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkScratchPercentage(ctx, canvas.width, canvas.height);
+      }
+
+      canvas.addEventListener("mousedown", (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener("mousemove", scratch);
+      window.addEventListener("mouseup", () => { isDrawing = false; });
+
+      canvas.addEventListener("touchstart", (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener("touchmove", scratch, { passive: false });
+      window.addEventListener("touchend", () => { isDrawing = false; });
+    }
+
+    // Hitung persentase area yang sudah digosok
+    function checkScratchPercentage(ctx, width, height) {
+      if (isRevealed) return;
+      const imageData = ctx.getImageData(0, 0, width, height);
+      const pixels = imageData.data;
+      let transparentPixels = 0;
+      const step = 16; // Sampling cepat
+      let totalSampled = 0;
+
+      for (let i = 3; i < pixels.length; i += 4 * step) {
+        totalSampled++;
+        if (pixels[i] < 128) transparentPixels++;
+      }
+
+      const percent = (transparentPixels / totalSampled) * 100;
+      if (percent >= 45) {
+        isRevealed = true;
+        completeClaim();
+      }
+    }
+
+    // Selesaikan klaim, simpan ke localStorage & kirim ke Google Sheets
+    function completeClaim() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentClaim));
+      } catch (e) {
+        console.warn("Gagal menyimpan ke localStorage:", e);
+      }
+      setTimeout(() => {
+        showResultScreen(currentClaim, false);
+        sendDataToGoogleSheets(currentClaim);
+      }, 450);
+    }
+
+    // Tampilkan layar hasil akhir
+    function showResultScreen(claim, isReturningUser) {
+      document.getElementById("resultPrizeTitle").textContent = claim.prizeTitle;
+      document.getElementById("resultPrizeMin").textContent = claim.minPurchase;
+      document.getElementById("resultPrizeCode").textContent = claim.voucherCode;
+      document.getElementById("customerSummary").innerHTML = `
+        <strong>Nama:</strong> ${escapeHtml(claim.name)}<br/>
+        <strong>WhatsApp:</strong> ${escapeHtml(claim.whatsapp)}<br/>
+        <strong>Waktu Klaim:</strong> ${escapeHtml(claim.timestamp)}<br/>
+        <strong>Lokasi:</strong> ${escapeHtml(claim.store)}
+      `;
+
+      const syncStatus = document.getElementById("syncStatus");
+      if (isReturningUser) {
+        syncStatus.textContent = "Anda sudah pernah menggosok kartu pada perangkat ini.";
+      }
+
+      switchStep(stepResult);
+    }
+
+    // Kirim data log ke Google Sheets via Apps Script Web App
+    async function sendDataToGoogleSheets(claim) {
+      const syncStatus = document.getElementById("syncStatus");
+      if (!GOOGLE_SHEET_WEBAPP_URL || GOOGLE_SHEET_WEBAPP_URL.includes("PASTE_URL")) {
+        syncStatus.textContent = "Mode Demo Lokal (Tempel URL Google Apps Script untuk pencatatan otomatis ke Sheets).";
+        return;
+      }
+
+      try {
+        syncStatus.textContent = "Mencatat voucher ke sistem Toshiko...";
+        await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(claim)
+        });
+        syncStatus.textContent = "Data klaim berhasil tercatat di sistem showroom.";
+      } catch (err) {
+        syncStatus.textContent = "Tersimpan di perangkat (silakan tunjukkan layar ini ke staf).";
+      }
+    }
+
+    // Tombol salin kode voucher
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      const code = document.getElementById("resultPrizeCode").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        this.textContent = "Tersalin!";
+        setTimeout(() => { this.textContent = "Salin Kode"; }, 2000);
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Jalankan pengecekan saat halaman dibuka
+    checkExistingClaim();
+  </script>
+</body>
+</html>
